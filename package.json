@@ -1,0 +1,12 @@
+{
+  "name": "the-quiet-orrery",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "THE QUIET ORRERY — an original top-down clockwork stealth nocturne painted in Canvas 2D.",
+  "scripts": {
+    "serve": "node serve.ts",
+    "test": "node --test test/orrery.test.mjs",
+    "build": "node main.ts"
+  }
+}

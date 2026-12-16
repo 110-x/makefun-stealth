@@ -1,0 +1,17 @@
+[
+  {
+    "name": "01-vestibule-lanterns.jpg",
+    "room": "I — The Vestibule of Seconds",
+    "state": "Cover frame, captured live at 00:03.2. The Lantern Warden sweeps the central armillary plinth while the East Sentinel guides its long cone across the right wing. All three escapement keys, three star seals, velvet drapes and the sealed moon gate EXIT 0/3 are visible. HUD shows UNSEEN, 0/3 keys, 0/3 seals and four echo pearls."
+  },
+  {
+    "name": "02-echo-in-the-dark.jpg",
+    "room": "I — The Vestibule of Seconds",
+    "state": "Captured live at 00:03.6 after the player picked up the Ruby Escapement and cast an echo pearl near the Lantern Warden. HUD reads SEARCHING, three echo pearls remain, and the warden wears a '?' with a filling awareness arc while its orange cone turns toward the teal echo ring on the floor."
+  },
+  {
+    "name": "03-hour-is-kept.jpg",
+    "room": "I — The Vestibule of Seconds",
+    "state": "Victory ledger from a real keyboard playthrough finishing at 00:17.3 with zero alarms raised and 3/3 keys. Unseen and Swift stars are earned, Stargazer remains for a later run that also gathers all three star seals. NEW BEST is shown for the room."
+  }
+]

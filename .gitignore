@@ -1,0 +1,8 @@
+out/
+out-*/
+*.tar.gz
+debug/
+*.log
+.DS_Store
+node_modules/
+shots-raw/

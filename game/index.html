@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="THE QUIET ORRERY — a hand-painted brass-and-midnight stealth game set in a sleeping museum of time. Read the lanterns, use the dark, wake the Orrery.">
+  <title>THE QUIET ORRERY — A Nocturne in Three Rooms</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="shell" aria-label="The Quiet Orrery game">
+    <canvas id="stage" width="1280" height="800" tabindex="0" role="application" aria-label="The Quiet Orrery. A top-down stealth game. Use W A S D to move, Shift to hurry, Ctrl to creep, the mouse to throw an echo lure, E to interact, and Escape to pause."></canvas>
+    <p id="live" class="sr-only" role="status" aria-live="polite">The Quiet Orrery is ready.</p>
+    <noscript><p class="notice">The Quiet Orrery needs JavaScript to wind its clockwork. Nothing is loaded from the network.</p></noscript>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
