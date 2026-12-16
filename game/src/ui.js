@@ -3,7 +3,7 @@
 import { FONTS, GRADE_COPY, HUD_H, PALETTE, VIEW } from './config.js';
 import { drawGear, drawSpaced, drawStar, pathRoundRect } from './art.js';
 import { LEVELS } from './levels.js';
-import { clamp, countStars, formatTime, pointInRect, seededRandom, TAU } from './utils.js';
+import { clamp, countStars, formatTime, museumStarTotal, pointInRect, seededRandom, TAU } from './utils.js';
 
 const GOLD = '#f2c778';
 const GOLD_BRIGHT = '#ffe5b0';
@@ -432,6 +432,15 @@ function drawTitle(ctx, game, now) {
   ctxAll.restore();
   ctxAll.font = `italic 400 25px ${FONTS.body}`; ctxAll.fillStyle = '#cfd0b9';
   ctxAll.fillText('A Nocturne in Three Rooms', 92, 406);
+  const subtitleWidth = ctxAll.measureText('A Nocturne in Three Rooms').width;
+  if (Object.keys(game.save.best).length > 0) {
+    // A quiet gilt tally of every star already gathered in the museum.
+    const tallyX = 92 + subtitleWidth + 24;
+    drawStar(ctxAll, tallyX, 397.5, 6, 2.6, 5, -Math.PI / 2); ctxAll.fillStyle = GOLD; ctxAll.fill();
+    ctxAll.font = `700 9.8px ${FONTS.mono}`;
+    const got = museumStarTotal(game.save.best);
+    drawSpaced(ctxAll, `${got} / ${LEVELS.length * 3} STARS GATHERED`, tallyX + 13, 401.5, 1.05, 'rgba(236,204,148,0.76)');
+  }
   ctxAll.restore();
 
   // Fable paragraph.
@@ -784,7 +793,7 @@ function drawPause(ctx, game, now) {
 
   for (const b of getButtons(game)) drawButton(ctx, b, game.ui.hover === b.id, now);
   ctx.font = `600 10px ${FONTS.mono}`; ctx.fillStyle = 'rgba(170,188,196,0.54)';
-  drawSpaced(ctx, 'ESC / P  RESUME   ·   R  RESTART   ·   M  SOUND', 640, y + 430, 0.9, ctx.fillStyle, 'center');
+  drawSpaced(ctx, 'ESC / P  RESUME   ·   R  RESTART   ·   M  SOUND', 640, y + 460, 0.9, ctx.fillStyle, 'center');
   ctx.restore();
 }
 
@@ -881,10 +890,21 @@ function drawVictory(ctx, game, now) {
   }
   ctx.restore();
 
-  // A small closing epigraph for the final room.
+  // A closing epigraph for the final room; when every room has a record, it becomes the museum's ledger.
   if (isFinal) {
-    ctx.font = `italic 400 16px ${FONTS.body}`; ctx.fillStyle = 'rgba(233,215,177,0.83)'; ctx.textAlign = 'center';
-    ctx.fillText('The Master Orrery turns. Somewhere above, the city’s clocks remember their time.', 640, y + 485);
+    const restored = Boolean(r.museumRestored);
+    const line = restored
+      ? `Museum restored — ${r.totalStars} of ${r.totalPossible} stars. The city’s clocks remember their time.`
+      : 'The Master Orrery turns. Somewhere above, the city’s clocks remember their time.';
+    let epigraphSize = 16;
+    ctx.textAlign = 'center';
+    do {
+      ctx.font = `italic 400 ${epigraphSize}px ${FONTS.body}`;
+      if (ctx.measureText(line).width <= 700) break;
+      epigraphSize -= 0.5;
+    } while (epigraphSize > 11);
+    ctx.fillStyle = restored ? 'rgba(250,224,167,0.9)' : 'rgba(233,215,177,0.83)';
+    ctx.fillText(line, 640, y + 485);
   }
 
   for (const b of getButtons(game)) drawButton(ctx, b, game.ui.hover === b.id, now);

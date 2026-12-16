@@ -41,7 +41,7 @@ Every room is graded on three patient virtues:
 | **Swift** | Finish within the room's par time. |
 | **Stargazer** | Recover all three optional star seals scattered through the room. |
 
-The best star count and fastest time per room are kept in `localStorage`; finishing a room opens the next one on the title shelf. Stars are independent, so a cautious ghost who misses the time can return for a faster route, and a speed-runner can come back for the seals.
+The best star count and fastest time per room are kept in `localStorage`; finishing a room opens the next one on the title shelf. The title parlour keeps a quiet gilt tally — `7 / 9 STARS GATHERED` — and when every room has a record, the final ledger reads **Museum restored** with the total. Stars are independent, so a cautious ghost who misses the time can return for a faster route, and a speed-runner can come back for the seals.
 
 ## Controls
 
@@ -66,7 +66,7 @@ All four are real gameplay frames captured from the browser build at 1280×800, 
 | | |
 |---|---|
 | ![The Gallery of Pendulums, lamps lit](screenshots/02-gallery-of-pendulums.jpg) **The Gallery of Pendulums** — all lamps lit. The thief has just lifted the Brass Escapement at the top-left; HUD reads `1/3` keys, `1/3` star seals, `UNSEEN`. Three wardens and their cones are visible across the two long aisles. | ![An echo pearl distracts a warden in the Vestibule](screenshots/03-echo-in-the-vestibule.jpg) **The Vestibule of Seconds** — an echo pearl rings out beside the Lantern Warden. Its `?` and filling awareness arc show it turning to investigate the teal disturbance; the HUD reads `SEARCHING`. |
-| ![The Meridian Chamber — three stars](screenshots/04-three-stars.jpg) **The Meridian Chamber** — the result ledger from a real keyboard playthrough in `00:27.7`: Unseen, Swift and Stargazer all earned, three keys wound, three star seals recovered, zero alarms. | ![Cover — The Meridian Chamber](screenshots/01-meridian-chamber.jpg) **Cover: The Meridian Chamber** at `00:03.1`. The master chamber seen from above: twin armillary and astrolabe plinths, the Axle Eye in the central aisle, the orbiting Meridian Warden and eastern Counterweight, both chandelier levers, four velvet drapes, three keys, three seals and the sealed moon gate top-right. |
+| ![The Meridian Chamber — three stars](screenshots/04-three-stars.jpg) **The Meridian Chamber** — the result ledger from the final run of a complete three-room keyboard playthrough in `00:27.7`: Unseen, Swift and Stargazer all earned, three keys wound, three star seals recovered, zero alarms, and the museum-wide closing line **“Museum restored — 7 of 9 stars. The city’s clocks remember their time.”** | ![Cover — The Meridian Chamber](screenshots/01-meridian-chamber.jpg) **Cover: The Meridian Chamber** at `00:03.1`. The master chamber seen from above: twin armillary and astrolabe plinths, the Axle Eye in the central aisle, the orbiting Meridian Warden and eastern Counterweight, both chandelier levers, four velvet drapes, three keys, three seals and the sealed moon gate top-right. |
 
 ## How it is built
 
@@ -105,10 +105,10 @@ shots.json            notes for each screenshot frame
 
 ## Verified in a real browser
 
-- **Room I** — a continuous keyboard playthrough collected Ruby, Cobalt and Amber escapements and reached the gate unseen in `00:17.3`; result screen: 2 stars (Unseen, Swift). Handling sprint/death was separately tested: idling in a patrol path raises `HUNTED`, the Lantern Warden catches the thief, and the caught ledger with Retry/Title is shown.
-- **Room II** — the lever was pulled at the western drapes, the chandelier bank went dark, both upper and lower aisles were crossed unseen using the two gallery drapes, and the moon gate opened; result screen: 2 stars (Unseen, Swift). Echo distraction was also observed drawing a warden into `investigate` with a `?` marker.
-- **Room III** — a continuous keyboard run pulled the west lights, collected all three escapements and all three star seals, hid from the orbiting warden and east counterweight, then followed the east warden to the top of its round and darted through the gate at `00:27.7`. Result screen: **3 stars (Unseen, Swift, Stargazer)**, zero alarms.
-- Interaction checks covered mouse casting, hide/leave with `E`, lever toggles, pause, restart, auto-pausing when the tab hides, all three special star conditions, and saving best results.
+- **Room I — `00:17.4`, 2 stars (Unseen, Swift).** A continuous keyboard playthrough started from the title button, collected Ruby, Cobalt and Amber escapements, and reached the gate unseen. Handling sprint/death was separately tested: idling in a patrol path raises `HUNTED`, the Lantern Warden catches the thief, and the caught ledger with Retry/Title is shown.
+- **Room II — `01:16.6`, 2 stars (Unseen, Swift).** Pressing `Enter` on the Room I ledger opened Room II on the title tally. The thief pulled the western lever, crossed both aisles using the upper corridor and the two gallery drapes, recovered the three escapements, and slipped out through the east moon gate while the wardens were far down their rounds. Echo distraction was separately observed drawing a warden into `investigate` with a `?` marker.
+- **Room III — `00:27.7`, 3 stars (Unseen, Swift, Stargazer).** Continuing from Room II, the west chandeliers were doused, all three escapements and all three star seals were gathered, the thief hid from the orbiting Meridian Warden and the eastern Counterweight, then followed the Counterweight up its aisle and sprinted through the open gate as it reached the top. Result: zero alarms and the museum-wide **Museum restored — 7 of 9 stars** ledger. The title screen afterwards showed all three rooms unlocked with `2★ / 2★ / 3★` records and `7 / 9 STARS GATHERED`.
+- Interaction checks covered mouse casting, hide/leave with `E`, lever toggles, pause, restart, auto-pausing when the tab hides, all three special star conditions, museum-total arithmetic with partial saves, and persisting best results/reloads.
 
 ## Run it
 

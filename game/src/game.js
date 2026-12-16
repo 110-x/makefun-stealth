@@ -7,7 +7,7 @@ import { LEVELS, getLevel } from './levels.js';
 import { drawWorld } from './renderer.js';
 import { drawInterface, getButtons, pointInButtons } from './ui.js';
 import {
-  approach, clamp, dist, evaluateStars, countStars, formatTime, hasLineOfSight,
+  approach, clamp, dist, evaluateStars, countStars, museumStarTotal, formatTime, hasLineOfSight,
   moveCircle, pointInRect, raycast, TAU, turnToward, angleDelta,
 } from './utils.js';
 
@@ -131,6 +131,7 @@ export class OrreryGame {
     this.audio.ensure();
     this.audio.select();
     this.ui.help = false;
+    this.ui.hover = null;
     this.resetRun(index);
     this.mode = 'playing';
     this.keysDown.clear();
@@ -141,6 +142,7 @@ export class OrreryGame {
     const i = this.levelIndex;
     this.resetRun(i);
     this.mode = 'playing';
+    this.ui.hover = null;
     this.keysDown.clear();
     this.audio.click();
     this.announce('Try again — the night is not over');
@@ -149,6 +151,7 @@ export class OrreryGame {
   toTitle() {
     this.mode = 'title';
     this.ui.help = false;
+    this.ui.hover = null;
     this.keysDown.clear();
     this.audio.click();
   }
@@ -162,11 +165,13 @@ export class OrreryGame {
     if (this.mode === 'playing') {
       this.mode = 'paused';
       this.keysDown.clear();
+      this.ui.hover = null;
       this.audio.click();
       this.announce('Paused');
     } else if (this.mode === 'paused') {
       this.mode = 'playing';
       this.keysDown.clear();
+      this.ui.hover = null;
       this.audio.click();
     }
   }
@@ -872,11 +877,14 @@ export class OrreryGame {
     if (isNewBest) this.save.best[this.level.id] = { time: this.time, stars: { ...stars }, starCount };
     this.save.unlocked = Math.max(this.save.unlocked, Math.min(LEVELS.length, this.levelIndex + 2));
     this.persist();
+    const roomsCompleted = LEVELS.filter((room) => Boolean(this.save.best[room.id])).length;
     this.result = {
       stars, starCount, time: this.time, parTime: this.level.parTime, alarms: this.alertsCount,
       sealsFound: this.sealsCollected.length, sealsTotal: this.level.seals.length,
       keys: this.keysCollected.length, isNewBest, unlockedNext: this.levelIndex + 1 < LEVELS.length,
       nextIndex: this.levelIndex + 1, hidden: this.alarmRaised ? 0 : this.alertsCount,
+      roomsCompleted, totalStars: museumStarTotal(this.save.best), totalPossible: LEVELS.length * 3,
+      museumRestored: roomsCompleted === LEVELS.length,
     };
     this.audio.victory(starCount);
     this.spawnStars(this.player.x, this.player.y, 26);

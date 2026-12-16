@@ -177,3 +177,11 @@ export function evaluateStars({ time, parTime, alarmRaised, sealsFound, sealsTot
 export function countStars(stars) {
   return Number(Boolean(stars?.unseen)) + Number(Boolean(stars?.swift)) + Number(Boolean(stars?.stargazer));
 }
+
+/** Total gilt stars across every saved room record; safe with missing or partial data. */
+export function museumStarTotal(best) {
+  if (!best || typeof best !== 'object') return 0;
+  let total = 0;
+  for (const id of Object.keys(best)) total += countStars(best[id]?.stars);
+  return total;
+}

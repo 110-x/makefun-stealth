@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   clamp, approach, angleDelta, turnToward, circleHitsRect, moveCircle, rayRect,
-  raycast, hasLineOfSight, evaluateStars, countStars, formatTime, pointInRect, seededRandom,
+  raycast, hasLineOfSight, evaluateStars, countStars, museumStarTotal, formatTime, pointInRect, seededRandom,
 } from '../game/src/utils.js';
 import { LEVELS } from '../game/src/levels.js';
 
@@ -64,6 +64,18 @@ test('star evaluation maps one-to-one to unseen, swift and stargazer', () => {
   const boundary = evaluateStars({ time: 100, parTime: 100, alarmRaised: false, sealsFound: 0, sealsTotal: 0 });
   assert.equal(boundary.swift, true);
   assert.equal(boundary.stargazer, false);
+});
+
+test('museum star total sums saved rooms and tolerates partial saves', () => {
+  assert.equal(museumStarTotal(null), 0);
+  assert.equal(museumStarTotal({}), 0);
+  const best = {
+    vestibule: { stars: { unseen: true, swift: true, stargazer: false } },
+    gallery: { stars: { unseen: true, swift: false, stargazer: true } },
+    meridian: { stars: { unseen: true, swift: true, stargazer: true } },
+  };
+  assert.equal(museumStarTotal(best), 7);
+  assert.equal(museumStarTotal({ broken: {}, also: { stars: null } }), 0);
 });
 
 test('clock formatting pads minutes and tenths', () => {
