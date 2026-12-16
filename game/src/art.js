@@ -202,6 +202,61 @@ export function drawExhibit(ctx, type, cx, cy, s = 1, brass = '#f0cb85', accent 
       ctx.beginPath(); ctx.arc(-15, 0, 19, 0.15, Math.PI - 0.15); stroke(1, 'rgba(240,203,133,0.4)'); ctx.stroke();
       break;
     }
+    case 'pendulum': {
+      // Long-case clock under glass: an arched hood, a small dial and a swinging gilt bob.
+      ctx.beginPath();
+      ctx.moveTo(-13, -25); ctx.lineTo(-13, 25); ctx.quadraticCurveTo(0, 29, 13, 25); ctx.lineTo(13, -25);
+      ctx.quadraticCurveTo(0, -31, -13, -25); ctx.closePath();
+      ctx.fillStyle = 'rgba(11,30,42,0.72)'; ctx.fill(); stroke(1.8); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -9, 8.7, 0, TAU); ctx.fillStyle = 'rgba(8,18,29,0.85)'; ctx.fill(); stroke(1.2, accent); ctx.stroke();
+      for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 6.4, -9 + Math.sin(a) * 6.4); ctx.lineTo(Math.cos(a) * 8, -9 + Math.sin(a) * 8); stroke(0.8, 'rgba(240,203,133,0.75)'); ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(0, -9); ctx.lineTo(4, -14); ctx.moveTo(0, -9); ctx.lineTo(-3.4, -5.5); stroke(1.35); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, 1); ctx.lineTo(0, 19); stroke(1.15, 'rgba(240,203,133,0.72)'); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 19, 5.3, 0, TAU); ctx.fillStyle = 'rgba(240,203,133,0.88)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(-1.6, 17.3, 1.7, 0, TAU); ctx.fillStyle = '#fff6d6'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-11, -24); ctx.quadraticCurveTo(0, -28, 11, -24); ctx.moveTo(-11, 25); ctx.quadraticCurveTo(0, 28.5, 11, 25); stroke(2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -29, 2.4, 0, TAU); ctx.fillStyle = accent; ctx.fill();
+      break;
+    }
+    case 'telescope': {
+      ctx.save(); ctx.rotate(-0.46);
+      ctx.beginPath(); ctx.roundRect(-35, -6.5, 60, 13, 5); ctx.fillStyle = 'rgba(214,170,98,0.22)'; ctx.fill(); stroke(2); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(19, -10, 15, 20, 3); ctx.fillStyle = 'rgba(116,234,213,0.22)'; ctx.fill(); stroke(2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(33, 0, 3.6, 9.4, 0, 0, TAU); ctx.fillStyle = accent; ctx.globalAlpha = 0.72; ctx.fill(); ctx.globalAlpha = 1; stroke(1.4); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-39, -4.5, 8, 9, 2); ctx.fillStyle = brass; ctx.fill();
+      for (const xx of [-19, -4, 10]) { ctx.beginPath(); ctx.moveTo(xx, -6); ctx.lineTo(xx, 6); stroke(1.2, 'rgba(240,203,133,0.66)'); ctx.stroke(); }
+      ctx.restore();
+      ctx.beginPath(); ctx.moveTo(-2, 10); ctx.lineTo(-12, 27); ctx.moveTo(1, 11); ctx.lineTo(9, 27); ctx.moveTo(0, 11); ctx.lineTo(0, 28); stroke(1.7); ctx.stroke();
+      drawStar(ctx, 22, -23, 5.2, 1.6, 4, 0); ctx.fillStyle = '#fff0c2'; ctx.fill();
+      drawStar(ctx, 33, -16, 2.6, 0.9, 4, 0.3); ctx.fillStyle = accent; ctx.fill();
+      break;
+    }
+    case 'comet': {
+      // Frozen comet: a bright nucleus with a fan of ribbon tails.
+      for (const [i, col, w] of [[0, accent, 1.7], [1, 'rgba(240,203,133,0.88)', 1.5], [2, 'rgba(240,203,133,0.52)', 1.2]]) {
+        ctx.beginPath(); ctx.moveTo(-4, 7);
+        ctx.bezierCurveTo(4 + i * 3, 8, 21 + i * 3, 12 - i * 11, 31 + i * 3, -28 + i * 8);
+        stroke(w, col); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(-10, 11, 8.5, 0, TAU); ctx.fillStyle = 'rgba(255,228,160,0.9)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(-12.5, 8.5, 3.2, 0, TAU); ctx.fillStyle = '#fffbe8'; ctx.fill();
+      ctx.beginPath(); ctx.arc(-10, 11, 12, 0, TAU); stroke(1.1, accent); ctx.stroke();
+      for (const [x, y, r] of [[21, -16, 1.8], [-24, -10, 2.2], [10, 24, 1.5], [-25, 21, 1.4]]) { drawStar(ctx, x, y, r * 2.1, r * 0.8, 4, 0.25); ctx.fillStyle = '#ffeab6'; ctx.fill(); }
+      break;
+    }
+    case 'crown': {
+      // A clockwork crown: five gilt points over a jewelled band.
+      ctx.beginPath();
+      ctx.moveTo(-23, 12); ctx.lineTo(-26, -11); ctx.lineTo(-12, 1); ctx.lineTo(0, -20); ctx.lineTo(12, 1); ctx.lineTo(26, -11); ctx.lineTo(23, 12); ctx.closePath();
+      ctx.fillStyle = 'rgba(214,170,98,0.22)'; ctx.fill(); stroke(2.1); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-25, 12, 50, 10, 3); ctx.fillStyle = 'rgba(214,170,98,0.38)'; ctx.fill(); stroke(1.8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-23, 17); ctx.lineTo(23, 17); stroke(1, 'rgba(240,203,133,0.55)'); ctx.stroke();
+      for (const [x, y, c] of [[-25, -12, accent], [0, -21, '#fff3c9'], [25, -12, accent], [-14, 17, '#f3c578'], [0, 17, accent], [14, 17, '#f3c578']]) {
+        ctx.beginPath(); ctx.arc(x, y, x === 0 && y === -21 ? 3.4 : 2.4, 0, TAU); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = '#102330'; ctx.lineWidth = 0.8; ctx.stroke();
+      }
+      drawGear(ctx, 0, 5, 5.2, 3.7, 8, 0); ctx.fillStyle = '#f4d494'; ctx.fill();
+      break;
+    }
     default: {
       drawGear(ctx, 0, 0, 24, 17, 10, 0.2); ctx.fillStyle = 'rgba(240,203,133,0.25)'; ctx.fill(); stroke(2); ctx.stroke();
       ctx.beginPath(); ctx.arc(0, 0, 7, 0, TAU); stroke(1.8, accent); ctx.stroke();

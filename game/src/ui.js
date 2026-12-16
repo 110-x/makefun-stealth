@@ -506,7 +506,7 @@ function drawHelp(ctx, game, now) {
 
   // Right column: controls card.
   const colR = 666, colRw = 366;
-  pathRoundRect(ctx, colR - 16, 254, colRw + 32, 300, 10);
+  pathRoundRect(ctx, colR - 16, 252, colRw + 32, 274, 10);
   ctx.fillStyle = 'rgba(6,14,25,0.55)'; ctx.fill(); ctx.strokeStyle = 'rgba(132,166,184,0.2)'; ctx.lineWidth = 1; ctx.stroke();
   ctx.font = `700 11px ${FONTS.mono}`; ctx.fillStyle = GOLD; ctx.fillText('THE THIEF’S HANDS', colR, 281);
   const controls = [
@@ -518,19 +518,17 @@ function drawHelp(ctx, game, now) {
     [['ESC'], 'Pause   ·   [R] retry from a result'],
     [['M'], 'Mute / restore the museum’s music'],
   ];
-  let cy = 310;
+  let cy = 309;
   for (const [keys, desc] of controls) {
     let kx = colR;
     for (const k of keys) kx += drawKeycap(ctx, k, kx, cy) + 4;
-    ctx.font = `400 14px ${FONTS.body}`; ctx.fillStyle = 'rgba(234,229,211,0.91)'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    // Descriptions are right-aligned only if they fit; otherwise flow after keycaps. Use fixed x for tidy alignment.
-    ctx.textAlign = 'left';
-    ctx.fillText(desc, colR + 128, cy + 0.5);
-    cy += 35;
+    ctx.font = `400 14.5px ${FONTS.body}`; ctx.fillStyle = 'rgba(234,229,211,0.91)'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(desc, colR + 130, cy + 0.5);
+    cy += 31;
   }
 
-  // Star rubric band across the bottom of the panel.
-  const by = 510;
+  // Star rubric band across the bottom of the right column.
+  const by = 548;
   ctx.font = `700 11px ${FONTS.mono}`; ctx.fillStyle = GOLD; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   ctx.fillText('THREE STARS, THREE QUIET VIRTUES', colR, by + 8);
   const rubric = [

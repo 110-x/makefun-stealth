@@ -1,17 +1,22 @@
 [
   {
-    "name": "01-vestibule-lanterns.jpg",
-    "room": "I — The Vestibule of Seconds",
-    "state": "Cover frame, captured live at 00:03.2. The Lantern Warden sweeps the central armillary plinth while the East Sentinel guides its long cone across the right wing. All three escapement keys, three star seals, velvet drapes and the sealed moon gate EXIT 0/3 are visible. HUD shows UNSEEN, 0/3 keys, 0/3 seals and four echo pearls."
+    "name": "01-meridian-chamber.jpg",
+    "room": "III — The Meridian Chamber",
+    "state": "Cover frame, captured live at 00:03.1 from a fresh start. All three wardens are on their rounds: the Meridian Warden with an amber cone at upper-left-centre, the Axle Eye with its wide sweep in the central aisle between the armillary and astrolabe plinths, and the Counterweight with a cone at lower right. Both chandelier levers read ON, the four teal drapes and their crescent badges are visible, three escapement keys and three star seals wait on the floor, and the sealed moon gate top-right reads EXIT · 0/3. HUD: ROOM III, UNSEEN, 0/3 keys, 0/3 seals, five echo pearls, 00:03.1, PAR 02:30.0 IN TIME."
   },
   {
-    "name": "02-echo-in-the-dark.jpg",
-    "room": "I — The Vestibule of Seconds",
-    "state": "Captured live at 00:03.6 after the player picked up the Ruby Escapement and cast an echo pearl near the Lantern Warden. HUD reads SEARCHING, three echo pearls remain, and the warden wears a '?' with a filling awareness arc while its orange cone turns toward the teal echo ring on the floor."
+    "name": "02-gallery-of-pendulums.jpg",
+    "room": "II — The Gallery of Pendulums",
+    "state": "Captured live at 00:04.5 after the player walked up the western aisle with all lamps lit. HUD reads 1/3 escapement keys and 1/3 star seals; toast says 'Brass Escapement recovered · 1/3'. The thief is top-left with the teal scarf trailing. The Long Hand sweeps its cone east along the upper runner, the Short Hand sweeps west along the lower runner, and the Pendulum Eye's cone fans across the right wing. Exit is sealed at EXIT · 1/3. Par 02:15.0."
   },
   {
-    "name": "03-hour-is-kept.jpg",
+    "name": "03-echo-in-the-vestibule.jpg",
     "room": "I — The Vestibule of Seconds",
-    "state": "Victory ledger from a real keyboard playthrough finishing at 00:17.3 with zero alarms raised and 3/3 keys. Unseen and Swift stars are earned, Stargazer remains for a later run that also gathers all three star seals. NEW BEST is shown for the room."
+    "state": "Captured live at 00:03.6 after the player collected the Ruby Escapement and cast an echo pearl near the Lantern Warden. HUD reads SEARCHING, keys 1/3, and three of four echo pearls remain after the cast. The warden shows a '?' and a filling awareness arc, its orange cone turning toward the expanding teal echo rings and sparks on the parquet. The East Sentinel's cone crosses the right wing; moon gate sealed EXIT · 1/3. Par 01:45.0."
+  },
+  {
+    "name": "04-three-stars.jpg",
+    "room": "III — The Meridian Chamber",
+    "state": "Result ledger from a continuous real-keyboard playthrough on the final build. Finished at 00:27.7 with zero alarms, 3/3 keys and 3/3 star seals. All three stars earned: UNSEEN, SWIFT, STARGAZER; NEW BEST shown. Title reads 'Dawn finds the gears turning.' with the closing epigraph. In the dimmed live world behind the panel the moon gate is open, the west lever is OFF, and the east warden has just turned a questioning '?' toward the escaping thief."
   }
 ]

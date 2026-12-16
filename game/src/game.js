@@ -95,7 +95,7 @@ export class OrreryGame {
       angle: g.waypoints.length > 1
         ? Math.atan2(g.waypoints[1].y - g.waypoints[0].y, g.waypoints[1].x - g.waypoints[0].x)
         : (g.waypoints[0].baseAngle ?? 0),
-      lastHeading: 0, angleAtSpawn: 0, noiseReacted: false,
+      lastHeading: 0, angleAtSpawn: 0, noiseReacted: false, seesPlayer: false,
     }));
     this.power = {};
     for (const lever of this.level.levers || []) this.power[lever.id] = Boolean(lever.startOn);
@@ -589,7 +589,7 @@ export class OrreryGame {
       this.prompt = { key: 'E', text: `Hide in the ${h.label.toLowerCase()}`, x: action.x, y: action.y - 6 };
     } else if (action && action.kind === 'lever') {
       const l = this.level.levers[action.index];
-      this.prompt = { key: 'E', text: this.power[l.id] ? (l.onAction || 'Pull the brass lever') : (l.offAction || 'Pull the brass lever'), x: l.x, y: l.y - 8 };
+      this.prompt = { key: 'E', text: this.power[l.id] ? (l.offAction || 'Douse the brass lamp-bank') : (l.onAction || 'Relight the brass lamp-bank'), x: l.x, y: l.y - 8 };
     } else {
       this.prompt = null;
     }
@@ -647,7 +647,7 @@ export class OrreryGame {
 
   updateGuards(dt) {
     const p = this.player;
-    const visibility = (p.crouched ? 0.68 : p.sprinting ? 1.12 : 0.9) * (this.lit ? 1 : 0.72);
+    const visibility = (p.crouched ? 0.68 : p.sprinting ? 1.12 : 0.9) * (this.lit ? 1 : 0.56);
     for (const g of this.guards) {
       g.stateTime += dt;
       // --- What can the lantern see right now?
